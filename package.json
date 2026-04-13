@@ -1,0 +1,16 @@
+{
+  "name": "podcast-ceo-briefing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple web app that generates a 1-2 page CEO podcast briefing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "openai": "^4.67.3"
+  }
+}

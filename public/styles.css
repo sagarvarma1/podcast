@@ -1,0 +1,204 @@
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111111;
+  --muted: #5e5e5e;
+  --line: #d6d6d6;
+  --accent: #000000;
+  --accent-strong: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+  display: grid;
+  gap: 14px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+.top p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 12px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 30%, white);
+  border-color: var(--accent);
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:hover {
+  background: #1b1b1b;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.output-header h2 {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button {
+  background: #f4f4f4;
+  color: #111111;
+}
+
+.output {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  min-height: 360px;
+  max-height: 75vh;
+  overflow: auto;
+  padding: 14px;
+  line-height: 1.45;
+}
+
+.output h1,
+.output h2,
+.output h3 {
+  margin: 12px 0 8px;
+  line-height: 1.25;
+}
+
+.output h1:first-child,
+.output h2:first-child,
+.output h3:first-child,
+.output p:first-child {
+  margin-top: 0;
+}
+
+.output p,
+.output ul,
+.output ol {
+  margin: 8px 0;
+}
+
+.output ul,
+.output ol {
+  padding-left: 20px;
+}
+
+.output code {
+  font-family: "SF Mono", "Menlo", monospace;
+  background: #f3f3f3;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.output pre {
+  overflow: auto;
+  background: #f3f3f3;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.output .katex-display {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .top h1 {
+    font-size: 30px;
+  }
+
+  .output-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
