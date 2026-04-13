@@ -192,42 +192,35 @@ button:disabled {
   overflow-x: auto;
 }
 
-.pdf-export {
-  position: fixed;
-  left: -10000px;
-  top: 0;
-  width: 7.6in;
+.output.pdf-capture {
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
   background: #ffffff;
-  color: #111111;
 }
 
-.pdf-export .pdf-content {
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
-  line-height: 1.42;
-}
-
-.pdf-export h1,
-.pdf-export h2,
-.pdf-export h3 {
+.output.pdf-capture h1,
+.output.pdf-capture h2,
+.output.pdf-capture h3 {
   page-break-after: avoid;
   break-after: avoid;
 }
 
-.pdf-export p,
-.pdf-export ul,
-.pdf-export ol,
-.pdf-export li {
+.output.pdf-capture p,
+.output.pdf-capture ul,
+.output.pdf-capture ol,
+.output.pdf-capture li {
   page-break-inside: avoid;
   break-inside: avoid-page;
 }
 
-.pdf-export a {
+.output.pdf-capture a {
   color: #111111;
   text-decoration: underline;
   word-break: break-word;
 }
 
-.pdf-export .pdf-link-url {
+.output.pdf-capture .pdf-link-url {
   color: #4f4f4f;
   font-size: 11px;
   word-break: break-all;

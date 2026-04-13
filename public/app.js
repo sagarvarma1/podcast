@@ -144,15 +144,10 @@ pdfBtn.addEventListener("click", async () => {
   }
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const exportContainer = document.createElement("div");
-  exportContainer.className = "pdf-export";
-
-  const exportContent = document.createElement("div");
-  exportContent.className = "pdf-content";
-  exportContent.innerHTML = outputEl.innerHTML;
 
   // Ensure link URLs are visible in the PDF for source verification.
-  const anchors = exportContent.querySelectorAll("a[href]");
+  const anchors = outputEl.querySelectorAll("a[href]");
+  const injectedUrlSpans = [];
   anchors.forEach((anchor) => {
     const href = anchor.getAttribute("href");
     if (!href) {
@@ -162,10 +157,10 @@ pdfBtn.addEventListener("click", async () => {
     urlText.className = "pdf-link-url";
     urlText.textContent = ` (${href})`;
     anchor.insertAdjacentElement("afterend", urlText);
+    injectedUrlSpans.push(urlText);
   });
 
-  exportContainer.appendChild(exportContent);
-  document.body.appendChild(exportContainer);
+  outputEl.classList.add("pdf-capture");
 
   const options = {
     margin: [0.4, 0.4, 0.4, 0.4],
@@ -179,12 +174,13 @@ pdfBtn.addEventListener("click", async () => {
   const previous = statusEl.textContent;
   statusEl.textContent = "Preparing PDF...";
   try {
-    await window.html2pdf().set(options).from(exportContainer).save();
+    await window.html2pdf().set(options).from(outputEl).save();
     statusEl.textContent = "PDF downloaded.";
   } catch (_error) {
     statusEl.textContent = "PDF export failed.";
   } finally {
-    document.body.removeChild(exportContainer);
+    outputEl.classList.remove("pdf-capture");
+    injectedUrlSpans.forEach((el) => el.remove());
     setTimeout(() => {
       if (
         statusEl.textContent === "PDF downloaded." ||
