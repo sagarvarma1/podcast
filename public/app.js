@@ -145,18 +145,35 @@ pdfBtn.addEventListener("click", async () => {
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   const exportContainer = document.createElement("div");
-  exportContainer.style.padding = "16px";
-  exportContainer.style.maxWidth = "800px";
-  exportContainer.style.fontFamily = "\"Avenir Next\", \"Segoe UI\", sans-serif";
-  exportContainer.style.color = "#101418";
-  exportContainer.innerHTML = outputEl.innerHTML;
+  exportContainer.className = "pdf-export";
+
+  const exportContent = document.createElement("div");
+  exportContent.className = "pdf-content";
+  exportContent.innerHTML = outputEl.innerHTML;
+
+  // Ensure link URLs are visible in the PDF for source verification.
+  const anchors = exportContent.querySelectorAll("a[href]");
+  anchors.forEach((anchor) => {
+    const href = anchor.getAttribute("href");
+    if (!href) {
+      return;
+    }
+    const urlText = document.createElement("span");
+    urlText.className = "pdf-link-url";
+    urlText.textContent = ` (${href})`;
+    anchor.insertAdjacentElement("afterend", urlText);
+  });
+
+  exportContainer.appendChild(exportContent);
+  document.body.appendChild(exportContainer);
 
   const options = {
     margin: [0.4, 0.4, 0.4, 0.4],
     filename: `podcast-briefing-${timestamp}.pdf`,
     image: { type: "jpeg", quality: 0.97 },
-    html2canvas: { scale: 2, useCORS: true },
-    jsPDF: { unit: "in", format: "letter", orientation: "portrait" }
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollY: 0 },
+    jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+    pagebreak: { mode: ["css", "legacy"] }
   };
 
   const previous = statusEl.textContent;
@@ -167,6 +184,7 @@ pdfBtn.addEventListener("click", async () => {
   } catch (_error) {
     statusEl.textContent = "PDF export failed.";
   } finally {
+    document.body.removeChild(exportContainer);
     setTimeout(() => {
       if (
         statusEl.textContent === "PDF downloaded." ||

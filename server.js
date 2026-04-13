@@ -55,17 +55,18 @@ Output requirements:
   1. Episode Objective
   2. Podcast Snapshot
   3. Core Message Map
-  4. Likely Questions + Answer Spine
+  4. Likely Questions + Answers
   5. Risk & Red Lines
   6. Soundbite Bank
   7. Open and Close
   8. Fact Check Box
 - In Core Message Map include exactly 3 pillars.
-- In Likely Questions + Answer Spine include 6-8 questions, with at least 2 tough questions.
+- In Likely Questions + Answers include 6-8 questions, with at least 2 tough questions.
 - In Fact Check Box include a short source list with markdown links.
 - Every non-obvious factual claim should be traceable to a source in Fact Check Box.
 - The briefing must be speaker-agnostic: do not mention any specific spokesperson by name.
-- In Likely Questions + Answer Spine, emphasize hard or skeptical framing where appropriate.
+- In Likely Questions + Answers, emphasize hard or skeptical framing where appropriate.
+- Do not use the word "spine" in any heading.
 - Skip obvious points unless they directly affect interview performance.`;
 }
 
